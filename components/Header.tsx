@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import LogoMA from "./LogoMA";
 
 const navLinks = [
   { label: "Início", href: "#inicio" },
@@ -30,7 +29,11 @@ export default function Header() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         <a href="#inicio" aria-label="MA Assessoria e Consultoria LTDA — Início">
-          <LogoMA variant={isScrolled ? "color" : "white"} />
+          <img
+            src="/logo-ma.svg"
+            alt="MA Assessoria e Consultoria LTDA"
+            className={`h-14 w-auto transition-all duration-300 ${isScrolled ? "" : "brightness-0 invert"}`}
+          />
         </a>
 
         <nav className="hidden md:flex items-center gap-8">

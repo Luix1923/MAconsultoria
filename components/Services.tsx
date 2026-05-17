@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BarChart3, Users, Target, FileSearch, ArrowRight } from "lucide-react";
+import { BarChart3, Target, FileSearch, ArrowRight } from "lucide-react";
 
 const services = [
   {
@@ -10,13 +10,6 @@ const services = [
     description:
       "Diagnóstico completo do seu negócio com plano de ação estratégico para maximizar lucros e reduzir custos operacionais.",
     color: "#0D2B6E",
-  },
-  {
-    icon: Users,
-    title: "Prospecção de Clientes",
-    description:
-      "Estratégias eficientes de captação e qualificação de leads para ampliar sua carteira de clientes de forma consistente.",
-    color: "#1E5FA8",
   },
   {
     icon: Target,
@@ -65,7 +58,7 @@ export default function Services() {
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, i) => {
             const Icon = service.icon;
             return (

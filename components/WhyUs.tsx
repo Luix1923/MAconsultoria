@@ -1,17 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { CheckCircle2, Award, Clock, Handshake, TrendingUp } from "lucide-react";
 
 const WA = "5584999870244";
-
-const stats = [
-  { target: 500, suffix: "+", label: "Clientes Atendidos" },
-  { target: 12, suffix: "+", label: "Anos de Experiência" },
-  { target: 98, suffix: "%", label: "Satisfação dos Clientes" },
-  { target: 137, suffix: "%", label: "Crescimento Médio" },
-];
 
 const differentials = [
   {
@@ -35,36 +27,6 @@ const differentials = [
     description: "Processos otimizados que entregam resultados rápidos sem abrir mão da qualidade e profundidade.",
   },
 ];
-
-function AnimatedCounter({ target, suffix }: { target: number; suffix: string }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-
-  useEffect(() => {
-    if (!inView) return;
-    const duration = 1800;
-    const steps = 60;
-    const increment = target / steps;
-    let current = 0;
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= target) {
-        setCount(target);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(current));
-      }
-    }, duration / steps);
-    return () => clearInterval(timer);
-  }, [inView, target]);
-
-  return (
-    <div ref={ref} className="text-3xl sm:text-4xl font-extrabold text-navy-800 mb-1">
-      {count}{suffix}
-    </div>
-  );
-}
 
 export default function WhyUs() {
   return (
@@ -92,22 +54,6 @@ export default function WhyUs() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="bg-white rounded-2xl p-6 text-center shadow-sm border border-navy-100 hover:border-navy-300 hover:shadow-md transition-all duration-300"
-            >
-              <AnimatedCounter target={stat.target} suffix={stat.suffix} />
-              <div className="text-navy-500 text-sm font-medium">{stat.label}</div>
-            </motion.div>
-          ))}
-        </div>
-
         <div className="grid md:grid-cols-2 gap-6">
           {differentials.map((item, i) => {
             const Icon = item.icon;
@@ -131,6 +77,34 @@ export default function WhyUs() {
             );
           })}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-20"
+        >
+          <div className="text-center mb-10">
+            <span className="inline-block bg-navy-100 text-navy-800 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
+              Quem confia em nós
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-bold text-navy-800">
+              Empresas Parceiras
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <div
+                key={i}
+                className="bg-white border-2 border-dashed border-navy-200 rounded-2xl h-24 flex items-center justify-center text-navy-300 text-xs font-medium select-none"
+              >
+                Logo em breve
+              </div>
+            ))}
+          </div>
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

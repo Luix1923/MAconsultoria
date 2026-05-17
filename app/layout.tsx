@@ -13,6 +13,11 @@ export const metadata: Metadata = {
   description:
     "Soluções estratégicas em assessoria e consultoria empresarial. Transforme seus resultados com quem entende do negócio.",
   keywords: "assessoria, consultoria, gestão empresarial, prospecção, clientes",
+  icons: {
+    icon: [{ url: "/logo-ma.svg", type: "image/svg+xml" }],
+    shortcut: "/logo-ma.svg",
+    apple: "/logo-ma.svg",
+  },
   openGraph: {
     title: "MA Assessoria e Consultoria LTDA",
     description: "Soluções estratégicas em assessoria e consultoria empresarial.",
