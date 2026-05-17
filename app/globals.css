@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-navy-50: #EBF5FB;
+  /* ─── Paleta MA Assessoria (baseada na logo) ─── */
+  --color-navy-50:  #EBF5FB;
   --color-navy-100: #D6EAF8;
   --color-navy-200: #A9D3F2;
   --color-navy-300: #7EB8E8;
@@ -12,15 +13,58 @@
   --color-navy-800: #0D2B6E;
   --color-navy-900: #091E4F;
 
-  --font-sans: var(--font-inter);
+  /* ─── Tipografia ─── */
+  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+
+  /* ─── Sombras personalizadas ─── */
+  --shadow-card: 0 1px 3px rgba(13, 43, 110, 0.06), 0 4px 12px rgba(13, 43, 110, 0.08);
+  --shadow-card-hover: 0 4px 16px rgba(13, 43, 110, 0.12), 0 12px 32px rgba(13, 43, 110, 0.10);
+  --shadow-button: 0 2px 8px rgba(13, 43, 110, 0.25);
+  --shadow-button-hover: 0 4px 16px rgba(13, 43, 110, 0.35);
 }
 
-* {
+/* ─── Reset & Base ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   background: #ffffff;
   color: #0D2B6E;
-  font-family: var(--font-inter), Arial, sans-serif;
+  font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+/* ─── Seleção de texto com cores da marca ─── */
+::selection {
+  background: #A9D3F2;
+  color: #0D2B6E;
+}
+
+/* ─── Scrollbar sutil ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #EBF5FB;
+}
+::-webkit-scrollbar-thumb {
+  background: #5BA3D9;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1E5FA8;
+}
+
+/* ─── Focus acessível ─── */
+:focus-visible {
+  outline: 2px solid #5BA3D9;
+  outline-offset: 2px;
+  border-radius: 4px;
 }

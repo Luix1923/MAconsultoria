@@ -1,4 +1,5 @@
-import { TrendingUp, Phone, Mail, MapPin, Instagram, Linkedin, Facebook } from "lucide-react";
+import { Phone, Mail, MapPin, Instagram, Linkedin, Facebook } from "lucide-react";
+import LogoMA from "./LogoMA";
 
 const navLinks = [
   { label: "Início", href: "#inicio" },
@@ -15,6 +16,16 @@ const services = [
   "Análise de Mercado",
 ];
 
+const socials = [
+  {
+    Icon: Instagram,
+    href: "https://instagram.com/maconsultoriafinanceira",
+    label: "Instagram",
+  },
+  { Icon: Linkedin, href: "#", label: "LinkedIn" },
+  { Icon: Facebook, href: "#", label: "Facebook" },
+];
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -23,27 +34,20 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           <div className="lg:col-span-1">
-            <a href="#inicio" className="flex items-center gap-2 mb-5">
-              <div className="bg-white/10 rounded-lg p-1.5">
-                <TrendingUp className="w-5 h-5 text-navy-300" />
-              </div>
-              <div>
-                <span className="font-bold text-base text-white block leading-tight">MA Assessoria</span>
-                <span className="text-navy-300 text-xs block leading-tight">e Consultoria LTDA</span>
-              </div>
+            <a href="#inicio" className="inline-block mb-5" aria-label="MA Assessoria — Início">
+              <LogoMA variant="white" />
             </a>
             <p className="text-navy-300 text-sm leading-relaxed mb-6">
               Transformamos empresas por meio de assessoria estratégica, planejamento e prospecção de clientes de alta performance.
             </p>
             <div className="flex gap-3">
-              {[
-                { Icon: Instagram, href: "#" },
-                { Icon: Linkedin, href: "#" },
-                { Icon: Facebook, href: "#" },
-              ].map(({ Icon, href }, i) => (
+              {socials.map(({ Icon, href, label }) => (
                 <a
-                  key={i}
+                  key={label}
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
                   className="w-9 h-9 bg-white/10 hover:bg-navy-500 rounded-lg flex items-center justify-center transition-colors"
                 >
                   <Icon className="w-4 h-4" />
@@ -57,10 +61,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-3">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-navy-300 text-sm hover:text-white transition-colors"
-                  >
+                  <a href={link.href} className="text-navy-300 text-sm hover:text-white transition-colors">
                     {link.label}
                   </a>
                 </li>
@@ -86,7 +87,14 @@ export default function Footer() {
             <ul className="flex flex-col gap-4">
               <li className="flex items-start gap-3">
                 <Phone className="w-4 h-4 text-navy-400 mt-0.5 shrink-0" />
-                <span className="text-navy-300 text-sm">(00) 90000-0000</span>
+                <a
+                  href="https://wa.me/5584999870244"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-navy-300 text-sm hover:text-white transition-colors"
+                >
+                  (84) 99987-0244
+                </a>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="w-4 h-4 text-navy-400 mt-0.5 shrink-0" />
@@ -94,7 +102,7 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-navy-400 mt-0.5 shrink-0" />
-                <span className="text-navy-300 text-sm">Atendimento presencial e online em todo o Brasil</span>
+                <span className="text-navy-300 text-sm">Rio Grande do Norte — Atendimento em todo o Brasil</span>
               </li>
             </ul>
           </div>
@@ -104,9 +112,7 @@ export default function Footer() {
           <p className="text-navy-400 text-sm text-center sm:text-left">
             © {currentYear} MA Assessoria e Consultoria LTDA. Todos os direitos reservados.
           </p>
-          <p className="text-navy-500 text-xs">
-            CNPJ: 00.000.000/0001-00
-          </p>
+          <p className="text-navy-500 text-xs">CNPJ: 00.000.000/0001-00</p>
         </div>
       </div>
     </footer>

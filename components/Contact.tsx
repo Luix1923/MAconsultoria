@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, Send, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin, Send, MessageCircle, Instagram } from "lucide-react";
+
+const WA = "5584999870244";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
@@ -17,7 +19,7 @@ export default function Contact() {
     const msg = encodeURIComponent(
       `Olá! Me chamo *${form.name}*.\n\nEmail: ${form.email}\nTelefone: ${form.phone}\n\nMensagem: ${form.message}`
     );
-    window.open(`https://wa.me/5500000000000?text=${msg}`, "_blank");
+    window.open(`https://wa.me/${WA}?text=${msg}`, "_blank");
     setSent(true);
   };
 
@@ -42,7 +44,7 @@ export default function Contact() {
             Vamos conversar sobre o seu negócio
           </h2>
           <p className="text-navy-500 text-lg max-w-2xl mx-auto">
-            Preencha o formulário ou nos chame diretamente pelo WhatsApp. Respondemos em até 2 horas.
+            Preencha o formulário ou nos chame pelo WhatsApp. Respondemos em até 2 horas.
           </p>
         </motion.div>
 
@@ -52,17 +54,22 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-2 flex flex-col gap-6"
+            className="lg:col-span-2 flex flex-col gap-4"
           >
-            <div className="bg-white rounded-2xl p-6 border border-navy-100 shadow-sm flex items-start gap-4">
-              <div className="w-11 h-11 bg-navy-800 rounded-xl flex items-center justify-center shrink-0">
+            <a
+              href={`https://wa.me/${WA}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white rounded-2xl p-6 border border-navy-100 shadow-sm flex items-start gap-4 hover:border-navy-300 hover:shadow-md transition-all duration-200 group"
+            >
+              <div className="w-11 h-11 bg-navy-800 group-hover:bg-navy-700 rounded-xl flex items-center justify-center shrink-0 transition-colors">
                 <Phone className="w-5 h-5 text-white" />
               </div>
               <div>
                 <p className="text-navy-800 font-semibold mb-1">Telefone / WhatsApp</p>
-                <p className="text-navy-500 text-sm">(00) 90000-0000</p>
+                <p className="text-navy-500 text-sm">(84) 99987-0244</p>
               </div>
-            </div>
+            </a>
 
             <div className="bg-white rounded-2xl p-6 border border-navy-100 shadow-sm flex items-start gap-4">
               <div className="w-11 h-11 bg-navy-700 rounded-xl flex items-center justify-center shrink-0">
@@ -74,21 +81,36 @@ export default function Contact() {
               </div>
             </div>
 
+            <a
+              href="https://instagram.com/maconsultoriafinanceira"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white rounded-2xl p-6 border border-navy-100 shadow-sm flex items-start gap-4 hover:border-navy-300 hover:shadow-md transition-all duration-200 group"
+            >
+              <div className="w-11 h-11 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center shrink-0">
+                <Instagram className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <p className="text-navy-800 font-semibold mb-1">Instagram</p>
+                <p className="text-navy-500 text-sm">@maconsultoriafinanceira</p>
+              </div>
+            </a>
+
             <div className="bg-white rounded-2xl p-6 border border-navy-100 shadow-sm flex items-start gap-4">
               <div className="w-11 h-11 bg-navy-500 rounded-xl flex items-center justify-center shrink-0">
                 <MapPin className="w-5 h-5 text-white" />
               </div>
               <div>
                 <p className="text-navy-800 font-semibold mb-1">Localização</p>
-                <p className="text-navy-500 text-sm">Atendimento presencial e online em todo o Brasil</p>
+                <p className="text-navy-500 text-sm">Rio Grande do Norte — atendimento em todo o Brasil</p>
               </div>
             </div>
 
             <a
-              href="https://wa.me/5500000000000"
+              href={`https://wa.me/${WA}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-3 bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-6 rounded-2xl transition-all duration-200 shadow-md hover:shadow-lg"
+              className="flex items-center justify-center gap-3 bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-6 rounded-2xl transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5"
             >
               <MessageCircle className="w-5 h-5" />
               Chamar no WhatsApp agora
@@ -113,7 +135,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={() => setSent(false)}
-                  className="mt-6 text-navy-500 text-sm hover:text-navy-800 transition-colors"
+                  className="mt-6 text-navy-500 text-sm hover:text-navy-800 transition-colors underline"
                 >
                   Enviar outra mensagem
                 </button>
@@ -131,8 +153,8 @@ export default function Contact() {
                       required
                       value={form.name}
                       onChange={handleChange}
-                      placeholder="Seu nome"
-                      className="w-full border border-navy-100 rounded-xl px-4 py-3 text-navy-800 placeholder:text-navy-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-400 transition"
+                      placeholder="Seu nome completo"
+                      className="w-full border border-navy-100 rounded-xl px-4 py-3 text-navy-800 placeholder:text-navy-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-400 focus:border-transparent transition-all"
                     />
                   </div>
                   <div>
@@ -144,8 +166,8 @@ export default function Contact() {
                       name="phone"
                       value={form.phone}
                       onChange={handleChange}
-                      placeholder="(00) 90000-0000"
-                      className="w-full border border-navy-100 rounded-xl px-4 py-3 text-navy-800 placeholder:text-navy-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-400 transition"
+                      placeholder="(84) 99999-0000"
+                      className="w-full border border-navy-100 rounded-xl px-4 py-3 text-navy-800 placeholder:text-navy-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-400 focus:border-transparent transition-all"
                     />
                   </div>
                 </div>
@@ -161,7 +183,7 @@ export default function Contact() {
                     value={form.email}
                     onChange={handleChange}
                     placeholder="seu@email.com.br"
-                    className="w-full border border-navy-100 rounded-xl px-4 py-3 text-navy-800 placeholder:text-navy-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-400 transition"
+                    className="w-full border border-navy-100 rounded-xl px-4 py-3 text-navy-800 placeholder:text-navy-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-400 focus:border-transparent transition-all"
                   />
                 </div>
 
@@ -176,7 +198,7 @@ export default function Contact() {
                     onChange={handleChange}
                     rows={5}
                     placeholder="Descreva brevemente o seu negócio e o que você precisa..."
-                    className="w-full border border-navy-100 rounded-xl px-4 py-3 text-navy-800 placeholder:text-navy-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-400 transition resize-none"
+                    className="w-full border border-navy-100 rounded-xl px-4 py-3 text-navy-800 placeholder:text-navy-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-400 focus:border-transparent transition-all resize-none"
                   />
                 </div>
 
